@@ -18,19 +18,20 @@ type RateLimit struct {
 }
 
 type RateLimits struct {
-	FiveHour *RateLimit `json:"five_hour"`
-	SevenDay *RateLimit `json:"seven_day"`
+	FiveHour    *RateLimit    `json:"five_hour"`
+	SevenDay    *RateLimit    `json:"seven_day"`
+	ModelScoped []ScopedLimit `json:"model_scoped,omitempty"`
 }
 
 // Claude Code stdin input
 type ContextWindow struct {
-	TotalInputTokens     int     `json:"total_input_tokens"`
-	TotalOutputTokens    int     `json:"total_output_tokens"`
-	ContextWindowSize    int     `json:"context_window_size"`
-	UsedPercentage       float64 `json:"used_percentage"`
-	RemainingPercentage  float64 `json:"remaining_percentage"`
-	CacheReadTokens      int     `json:"cache_read_input_tokens"`
-	CacheCreationTokens  int     `json:"cache_creation_input_tokens"`
+	TotalInputTokens    int     `json:"total_input_tokens"`
+	TotalOutputTokens   int     `json:"total_output_tokens"`
+	ContextWindowSize   int     `json:"context_window_size"`
+	UsedPercentage      float64 `json:"used_percentage"`
+	RemainingPercentage float64 `json:"remaining_percentage"`
+	CacheReadTokens     int     `json:"cache_read_input_tokens"`
+	CacheCreationTokens int     `json:"cache_creation_input_tokens"`
 }
 
 type Model struct {
@@ -377,6 +378,12 @@ func main() {
 			pct := input.RateLimits.SevenDay.UsedPercentage
 			color := getColor(pct)
 			line2 = append(line2, fmt.Sprintf("%s7d %.0f%%%s", color, pct, reset))
+		}
+
+		// Weekly limits scoped to one model (e.g. Fable)
+		for _, l := range modelScopedLimits(input.RateLimits.ModelScoped) {
+			color := getColor(l.Percent)
+			line2 = append(line2, fmt.Sprintf("%s%s %.0f%%%s", color, strings.ToLower(l.Name), l.Percent, reset))
 		}
 	}
 
