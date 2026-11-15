@@ -45,6 +45,7 @@ type Workspace struct {
 }
 
 type ClaudeInput struct {
+	Version        string        `json:"version"`
 	SessionID      string        `json:"session_id"`
 	TranscriptPath string        `json:"transcript_path"`
 	Cwd            string        `json:"cwd"`
@@ -381,7 +382,7 @@ func main() {
 		}
 
 		// Weekly limits scoped to one model (e.g. Fable)
-		for _, l := range modelScopedLimits(input.RateLimits.ModelScoped) {
+		for _, l := range modelScopedLimits(input.RateLimits.ModelScoped, input.Version) {
 			color := getColor(l.Percent)
 			line2 = append(line2, fmt.Sprintf("%s%s %.0f%%%s", color, strings.ToLower(l.Name), l.Percent, reset))
 		}

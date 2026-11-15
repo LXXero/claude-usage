@@ -15,7 +15,7 @@ A custom statusline for [Claude Code](https://claude.ai/code) that displays usag
 - Context window usage with progress bar
 - 5-hour usage limit with countdown timer
 - 7-day usage limit
-- Weekly limits scoped to one model, such as Fable, read from the usage API (cached for 2 minutes) because Claude Code does not pass them to status lines
+- Weekly limits scoped to one model, such as Fable, read from the usage API because Claude Code does not pass them to status lines. At most one request per 5 minutes per user, shared by all tabs, sent as `claude-code/<version>`; after a 429 or other failure it waits for `Retry-After` or 30 minutes and keeps showing the last value
 - Cache hit rate
 
 Colors indicate usage levels:
